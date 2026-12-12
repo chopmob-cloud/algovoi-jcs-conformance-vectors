@@ -56,7 +56,7 @@ Expected values were produced by the reference implementation (Python
 publication** by three runs cited in the thread: @chopmob-cloud's preimage
 run, @kuangmi-bit's `a2a-go` (`main` @ `1f826801`, `a2acrypto.jcsMarshal`) and
 `rfc8785` runs, and @humuhumu33's. The publication-time runs (reference
-implementation, the corpus's own PHP serialiser, and the repo gate with both
+implementation, the corpus's own PHP serialiser, and the repo gate with four
 mutation directions) are recorded in
 [`_attestations/2026-12-12-jcs-edge-v2-addition.md`](../../_attestations/2026-12-12-jcs-edge-v2-addition.md).
 

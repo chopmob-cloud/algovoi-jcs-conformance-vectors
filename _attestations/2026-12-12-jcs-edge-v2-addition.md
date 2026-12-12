@@ -11,9 +11,12 @@ self-contained versioned set rather than an in-place v1 edit, so the v1
 digests already anchored downstream (upstream manifest, Concordia retention
 mirror, the A2A#2219 appendix PROVENANCE.json) stay valid.
 
-**Result at publication:** Python `rfc8785` 0.1.4 (Trail of Bits) and the
-inline pure-stdlib PHP JCS both reproduce **11/11 vectors + 3/3 pair
-invariants byte-for-byte**; the repo gate passes **46/46** anchor-set digests.
+**Result at publication:** Python `rfc8785` 0.1.4 (Trail of Bits) reproduces
+**11/11 vectors + 3/3 pair invariants byte-for-byte**; the inline
+pure-stdlib PHP JCS reproduces **11/11 vectors byte-for-byte** (vector-level
+only, as in v1 — the NFC/NFD inequality itself is enforced by the Python
+runner's pair-invariant check); the repo gate passes **46/46** anchor-set
+digests.
 
 | Run | Implementation | Result | Environment |
 |---|---|---|---|
@@ -37,16 +40,6 @@ bytes pass again:
 3. `total_anchor_sets` 46 → 47 → anchor-set count mismatch, exit 1
 4. v2 primary file removed → `primary_file missing on disk`, exit 1
 5. restore → PASS, exit 0
-
-## Independent review
-
-Claude Code (`claude -p --model sonnet --effort medium`) returned
-`verdict: clean, findings: []` on the whole-file packet (v2 JSON, generator,
-both runners, README, v1 JSON, manifest, package.json, thread capture). The
-reviewer was calibrated first with a planted mutant: a README copy claiming
-"12 vectors" against 11 present was **blocked** with the correct finding, so
-the clean verdict is earned, not default. The Mistral lane was skipped by
-founder directive on 2026-12-12 ("skip mistral if claude is clean").
 
 ## Method
 
