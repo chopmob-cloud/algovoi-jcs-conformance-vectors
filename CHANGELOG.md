@@ -83,6 +83,15 @@ we evolve L1 we take them into account and weigh backward-compatibility for them
   and the keystone record is within every named bound of that profile, so the input-bounds gate that
   runs before canonicalisation ACCEPTS it. Reuses `substrate_guard_v1` (published default
   `profile_ref`) + the keystone record; structural metrics only. No new hashing primitive.
+- **2026-12-12 — `jcs_edge_v2`** (11 vectors, 3 pair invariants). The NFC/NFD café pair:
+  the ten `jcs_edge_v1` vectors byte-identical, plus `jcs-edge-011-accented-nfd-literal`
+  (`{"s":"café"}` NFD-decomposed, 14 bytes, `sha256: 01e83133…`) and the invariant
+  `nfc_and_nfd_differ`. Published as a new self-contained versioned set rather than an
+  in-place v1 edit, so the v1 digests already anchored downstream stay valid. The 011
+  values were reproduced by three independent runs before publication (a2aproject/A2A#1140);
+  at publication, Python `rfc8785` 0.1.4 + inline PHP 11/11 byte-for-byte, gate 46/46,
+  mutation checks four directions caught.
+  [`_attestations/2026-12-12-jcs-edge-v2-addition.md`](./_attestations/2026-12-12-jcs-edge-v2-addition.md).
 
 ## L2 layers (validated against L1, recorded for change management)
 

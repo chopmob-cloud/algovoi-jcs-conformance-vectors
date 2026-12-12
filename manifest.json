@@ -1,8 +1,8 @@
 {
   "name": "AlgoVoi JCS Conformance Vectors",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "published_at": "2026-05-23",
-  "updated_at": "2026-07-24",
+  "updated_at": "2026-12-12",
   "canon_version": "jcs-rfc8785-v1",
   "hash_note": "Per-file sha256 is computed over LF-normalised bytes; .gitattributes pins eol=lf so `sha256sum <file>` on a fresh checkout reproduces these values. The authoritative conformance signal is the per-vector canonical-bytes recompute carried inside each vector file (line-ending independent); the file hash is a convenience integrity check.",
   "anchor_sets": [
@@ -51,6 +51,15 @@
       "anchors_to": "RFC 8785 sections 3.2.2.2, 3.2.2.3, 3.2.3, 3.2.4",
       "cross_validated": "10-impl direct (2026-07-19, 100/100; first set exercised across all ten from inception; caught + patched the inline PHP U+2028/float gap, see _attestations/2026-07-19-jcs-edge-v1-ten-impl.md)",
       "sha256": "sha256:a8a1a1a8839553ea5309c381b39ba156e6b6a23a5a3e6aab59b53940cc386033"
+    },
+    {
+      "name": "jcs_edge_v2",
+      "primary_file": "jcs_edge_v2.json",
+      "vector_count": 11,
+      "pair_invariants": 3,
+      "anchors_to": "RFC 8785 sections 3.2.2.2, 3.2.2.3, 3.2.3, 3.2.4",
+      "cross_validated": "Continues the original jcs-edge development: the ten jcs_edge_v1 vectors are byte-identical (10-impl direct, 2026-07-19, 100/100, see _attestations/2026-07-19-jcs-edge-v1-ten-impl.md). New vector 011 reproduced by three independent runs before publication (chopmob-cloud preimage run; kuangmi-bit a2a-go + rfc8785 runs; humuhumu33 run; a2aproject/A2A#1140); at publication: rfc8785 0.1.4 reference, corpus inline PHP serialiser, and the repo gate with both mutation directions, see _attestations/2026-12-12-jcs-edge-v2-addition.md",
+      "sha256": "sha256:9ef7f59fc8e1ffdfda6c2b3051151a4f4d10f7421f734a866b2d096b2e24d514"
     },
     {
       "name": "ap2_omh_v0",
@@ -412,9 +421,9 @@
       "sha256": "sha256:04811c81878b665368d08345e4eb3030f02d2a098c9b5ee01670e50b02b1643d"
     }
   ],
-  "total_anchor_sets": 45,
-  "total_vectors": 374,
-  "total_vectors_note": "45 sets / 374 entries (independently recomputed 2026-08-04; reconciled to register two previously-unlisted JCS sets atb_trust_v1 (6) + revocation_ref_v1 (16); the non-JCS verdict set trust_gate_v1 is in gate_sets and is NOT folded into these totals) (incl. task_ref_v1 + artifact_ref_v1 + composite_trust_query_lite_v1 + refund_receipt_lite_v1 + cancellation_receipt_lite_v1 + payment_mandate_lite_v1 + agent_passport_lite_v1) (incl. policy_binding_v1 + compliance_gate_lite_v1 + spend_guardrail_lite_v1 + spend_decision_v1 + substrate_guard_v1, Python+TS byte-for-byte) = JCS canonicalisation vectors across the receipt lifecycle, lifecycle/binding, A2A ref chain (card_ref -> task_ref -> artifact_ref), .epi interop+PQC, RFC 9421 receipt evidence, and adversarial fixtures. spend_decision_v1 anchors the decision_ref construction (ALLOW/DENY/REFER) and the spend_decision chain prev_entry_hash linkage; its ALLOW/DENY refs are byte-identical to spend_guardrail_lite_v1. substrate_guard_v1 is the resource-bounds edition of input validation: profile_ref content-addresses the limits in force, and guard(value, profile) rejects a well-formed but resource-hostile payload (size/depth/keys/array/string/nodes/unsafe-number) with a named code BEFORE canonicalization; every bound is a pure structural property so it is identical across implementations. settlement_action_binding_v1 cross-validated 10-impl (8-impl 48/48 2026-06-18; Elixir + Kotlin 2026-07-19); epi sets Python+Rust direct; see _attestations for the per-set runner matrix. jws_anchor_v1 is the anchoring sibling to jcs_edge_v1: it pins WHICH BYTES are hashed for a signed receipt rather than the canonicalisation of an object, so 5 of its 6 vectors carry anchor_rule signed_bytes (sha256 over the raw signed JWS/SD-JWT bytes) and only 1 is an RFC 8785 JCS anchor. Its cross-validation is therefore recorded as two separate populations, ten implementations for the JCS-dependent points and eight crypto-capable implementations for Ed25519 verification, never flattened into a single grid.",
+  "total_anchor_sets": 46,
+  "total_vectors": 385,
+  "total_vectors_note": "46 sets / 385 entries (independently recomputed 2026-08-04; jcs_edge_v2 added 2026-12-12: a new self-contained set continuing the original jcs-edge development, the ten jcs_edge_v1 vectors byte-identical plus the NFD twin of 010 proposed by @humuhumu33 in a2aproject/A2A#1140, taking the register from 45 sets / 374 entries to 46 / 385; reconciled to register two previously-unlisted JCS sets atb_trust_v1 (6) + revocation_ref_v1 (16); the non-JCS verdict set trust_gate_v1 is in gate_sets and is NOT folded into these totals) (incl. task_ref_v1 + artifact_ref_v1 + composite_trust_query_lite_v1 + refund_receipt_lite_v1 + cancellation_receipt_lite_v1 + payment_mandate_lite_v1 + agent_passport_lite_v1) (incl. policy_binding_v1 + compliance_gate_lite_v1 + spend_guardrail_lite_v1 + spend_decision_v1 + substrate_guard_v1, Python+TS byte-for-byte) = JCS canonicalisation vectors across the receipt lifecycle, lifecycle/binding, A2A ref chain (card_ref -> task_ref -> artifact_ref), .epi interop+PQC, RFC 9421 receipt evidence, and adversarial fixtures. spend_decision_v1 anchors the decision_ref construction (ALLOW/DENY/REFER) and the spend_decision chain prev_entry_hash linkage; its ALLOW/DENY refs are byte-identical to spend_guardrail_lite_v1. substrate_guard_v1 is the resource-bounds edition of input validation: profile_ref content-addresses the limits in force, and guard(value, profile) rejects a well-formed but resource-hostile payload (size/depth/keys/array/string/nodes/unsafe-number) with a named code BEFORE canonicalization; every bound is a pure structural property so it is identical across implementations. settlement_action_binding_v1 cross-validated 10-impl (8-impl 48/48 2026-06-18; Elixir + Kotlin 2026-07-19); epi sets Python+Rust direct; see _attestations for the per-set runner matrix. jws_anchor_v1 is the anchoring sibling to jcs_edge_v1: it pins WHICH BYTES are hashed for a signed receipt rather than the canonicalisation of an object, so 5 of its 6 vectors carry anchor_rule signed_bytes (sha256 over the raw signed JWS/SD-JWT bytes) and only 1 is an RFC 8785 JCS anchor. Its cross-validation is therefore recorded as two separate populations, ten implementations for the JCS-dependent points and eight crypto-capable implementations for Ed25519 verification, never flattened into a single grid.",
   "cross_validation": {
     "implementations": 10,
     "languages": [
